@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Práctica Selenium IDE - UNAD</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#005883;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    margin-top:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#005883;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#005883;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#003f5c;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+}
+
+.error{
+    color:red;
+    font-weight:bold;
+}
+
+footer{
+    background:#005883;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h1 id="nombreEstudiante">FREDY SIZA</h1>
+
+<h2>
+Universidad Nacional Abierta y a Distancia - UNAD
+</h2>
+
+<p id="curso">
+Curso: Verificación y Validación de Software
+</p>
+
+<p id="actividad">
+Tarea 3 - Prácticas Simuladas
+</p>
+
+<p id="norma">
+ISO/IEC/IEEE 29119
+</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Inicio de Sesión</h2>
+
+<label>Usuario</label>
+<input type="text" id="usuario">
+
+<label>Contraseña</label>
+<input type="password" id="password">
+
+<button id="btnLogin" onclick="login()">
+Ingresar
+</button>
+
+<p id="resultadoLogin"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Formulario de Registro de Casos de Prueba</h2>
+
+<label>Nombre del Caso de Prueba</label>
+<input type="text" id="casoPrueba">
+
+<label>Prioridad</label>
+<select id="prioridad">
+<option value="">Seleccione</option>
+<option>Alta</option>
+<option>Media</option>
+<option>Baja</option>
+</select>
+
+<label>Tipo de Prueba</label>
+
+<input type="radio" name="tipo" value="Funcional" id="funcional">
+Funcional
+
+<input type="radio" name="tipo" value="NoFuncional" id="nofuncional">
+No Funcional
+
+<br><br>
+
+<label>Ambiente de Ejecución</label>
+
+<input type="checkbox" id="chrome">
+Chrome
+
+<input type="checkbox" id="firefox">
+Firefox
+
+<input type="checkbox" id="edge">
+Edge
+
+<br><br>
+
+<button id="btnRegistrar" onclick="registrarCaso()">
+Registrar Caso
+</button>
+
+<p id="resultadoRegistro"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Consulta de Información</h2>
+
+<button id="btnMostrar" onclick="mostrarInfo()">
+Mostrar Información
+</button>
+
+<div id="info"></div>
+
+</div>
+
+</div>
+
+<footer>
+
+<p id="footerTexto">
+Práctica Selenium IDE - Verificación y Validación de Software
+</p>
+
+</footer>
+
+<script>
+
+function login(){
+
+let usuario=document.getElementById("usuario").value;
+let password=document.getElementById("password").value;
+
+if(usuario==="fredy" && password==="12345"){
+document.getElementById("resultadoLogin").innerHTML=
+"<span class='success'>Acceso Correcto</span>";
+}
+else{
+document.getElementById("resultadoLogin").innerHTML=
+"<span class='error'>Credenciales Incorrectas</span>";
+}
+
+}
+
+function registrarCaso(){
+
+let caso=document.getElementById("casoPrueba").value;
+let prioridad=document.getElementById("prioridad").value;
+
+if(caso==="" || prioridad===""){
+document.getElementById("resultadoRegistro").innerHTML=
+"<span class='error'>Debe completar todos los campos</span>";
+}
+else{
+document.getElementById("resultadoRegistro").innerHTML=
+"<span class='success'>Caso registrado exitosamente</span>";
+}
+
+}
+
+function mostrarInfo(){
+
+document.getElementById("info").innerHTML=
+`
+<h3>Información de la Guía</h3>
+
+<p><b>Estudiante:</b> Fredy Siza</p>
+
+<p><b>Universidad:</b> UNAD</p>
+
+<p><b>Curso:</b> Verificación y Validación de Software</p>
+
+<p><b>Actividad:</b> Tarea 3 - Prácticas Simuladas</p>
+
+<p><b>Estándar:</b> ISO/IEC/IEEE 29119</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
